@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generic "open in Instagram" mark: rounded-square camera body, lens and flash dot. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M15,6 L33,6 A9,9 0 0 1 42,15 L42,33 A9,9 0 0 1 33,42 L15,42 A9,9 0 0 1 6,33 L6,15 A9,9 0 0 1 15,6 Z"
+        android:strokeColor="#E1306C"
+        android:strokeWidth="3.4" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,16 A8,8 0 1 0 24,32 A8,8 0 1 0 24,16 Z"
+        android:strokeColor="#FD5725"
+        android:strokeWidth="3.4" />
+
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M34.5,13.5 m-2.2,0 a2.2,2.2 0 1 0 4.4,0 a2.2,2.2 0 1 0 -4.4,0" />
+</vector>

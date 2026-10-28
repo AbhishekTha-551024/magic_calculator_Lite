@@ -15,3 +15,10 @@ app/build
 *.env
 functions/.env
 functions/.firebase/
+
+# Release signing — never commit
+keystore.properties
+*.keystore
+*.jks
+*.aab
+app/release/

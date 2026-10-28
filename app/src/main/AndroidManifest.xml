@@ -1,43 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    FIXES APPLIED:
-    1. Added PremiumActivity to the manifest (it was missing — caused crashes)
-    2. All other entries unchanged
--->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.READ_CALL_LOG" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SET_WALLPAPER" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-
-    <!-- ── UPI Intent Queries (Required on Android 11+ for PhonePe, GPay, Paytm) ── -->
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="upi" />
-        </intent>
-        <package android:name="com.phonepe.app" />
-        <package android:name="com.google.android.apps.nbu.paisa.user" />
-        <package android:name="net.one97.paytm" />
-        <package android:name="in.org.npci.upiapp" />
-        <package android:name="in.amazon.mShop.android.shopping" />
-        <package android:name="com.myairtelapp" />
-        <package android:name="com.dreamplug.androidapp" />
-    </queries>
 
     <application
         android:name=".MagicApplication"
@@ -48,216 +12,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MagicCalculator">
 
-        <!-- ══════════════════════════════════════════════════════════
-             SPLASH ACTIVITY — Target for Launcher Aliases
-             ══════════════════════════════════════════════════════════ -->
-        <activity
-            android:name="com.magic.calculator.feature.splash.presentation.SplashActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.MagicCalculator" />
-
-        <!-- ── 1. Default Calculator Alias ── -->
-        <activity-alias
-            android:name=".SplashCalculator"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@drawable/ic_app_icon_calculator"
-            android:label="Calculator"
-            android:targetActivity="com.magic.calculator.feature.splash.presentation.SplashActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- ── 2. Calendar Disguise Alias ── -->
-        <activity-alias
-            android:name=".SplashCalendar"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@drawable/ic_app_icon_calendar"
-            android:label="Calendar"
-            android:targetActivity="com.magic.calculator.feature.splash.presentation.SplashActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- ── 3. Notes Disguise Alias ── -->
-        <activity-alias
-            android:name=".SplashNotes"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@drawable/ic_app_icon_notes"
-            android:label="Notes"
-            android:targetActivity="com.magic.calculator.feature.splash.presentation.SplashActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- ── 4. Settings Disguise Alias ── -->
-        <activity-alias
-            android:name=".SplashSettings"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@drawable/ic_app_icon_settings"
-            android:label="Settings"
-            android:targetActivity="com.magic.calculator.feature.splash.presentation.SplashActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- ── 5. Messages Disguise Alias ── -->
-        <activity-alias
-            android:name=".SplashMessages"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@drawable/ic_app_icon_messages"
-            android:label="Messages"
-            android:targetActivity="com.magic.calculator.feature.splash.presentation.SplashActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <activity
-            android:name="com.magic.calculator.feature.auth.presentation.LoginActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name="com.magic.calculator.feature.auth.presentation.SignupActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!-- ══════════════════════════════════════════════════════════
-             MAIN ACTIVITY — opens after login
-             ══════════════════════════════════════════════════════════ -->
         <activity
             android:name=".MainActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:configChanges="orientation|screenSize" />
-
-        <!-- ══════════════════════════════════════════════════════════
-             PREMIUM ACTIVITY — paywall screen (was MISSING — now added)
-             ══════════════════════════════════════════════════════════ -->
-        <activity
-            android:name="com.magic.calculator.feature.subscription.presentation.PremiumActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.MagicCalculator" />
-
-        <activity
-            android:name="com.magic.calculator.feature.subscription.presentation.PaymentHistoryActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.MagicCalculator" />
-
-        <activity
-            android:name="com.magic.calculator.feature.settings.presentation.SettingsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+            android:exported="true"
+            android:configChanges="orientation|screenSize"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".SecretActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-
-        <activity
-            android:name="com.magic.calculator.feature.dialer.presentation.CallingActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-        <activity
-            android:name="com.magic.calculator.feature.vault.presentation.GalleryActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-        <activity
-            android:name="com.magic.calculator.feature.vault.presentation.PhotoViewerActivity"
-            android:screenOrientation="portrait" />
-
-        <activity
-            android:name="com.magic.calculator.feature.applock.presentation.MoiLockActivity"
-            android:screenOrientation="portrait"
-            android:showWhenLocked="true"
-            android:turnScreenOn="true"
-            android:launchMode="singleTask"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <activity
-            android:name="com.magic.calculator.feature.applock.presentation.MoiLockSetupActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <activity
-            android:name="com.magic.calculator.feature.applock.presentation.MoiLockUnlockActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <!-- Stealth Voice Foreground Service for continuous background listening -->
-        <service
-            android:name="com.magic.calculator.feature.voice_wallpaper.data.voice.StealthVoiceService"
-            android:exported="false"
-            android:foregroundServiceType="microphone|mediaPlayback" />
-
-        <!-- MoiLock Services & Receivers -->
-        <service
-            android:name="com.magic.calculator.feature.applock.presentation.service.MoiLockService"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Magic Trick Fake Lock Screen Simulation" />
-        </service>
-
-        <receiver
-            android:name="com.magic.calculator.feature.applock.presentation.receiver.MoiDeviceAdminReceiver"
-            android:permission="android.permission.BIND_DEVICE_ADMIN"
-            android:exported="true">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-            </intent-filter>
-        </receiver>
-
-        <receiver
-            android:name="com.magic.calculator.feature.applock.presentation.receiver.ScreenReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
-
-        <receiver
-            android:name="com.magic.calculator.feature.applock.presentation.receiver.MoiBootReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-            </intent-filter>
-        </receiver>
-
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="com.magic.calculator.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
 
     </application>
 

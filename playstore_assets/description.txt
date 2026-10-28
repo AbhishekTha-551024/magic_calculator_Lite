@@ -1,0 +1,34 @@
+Magic Calculator looks and works like an ordinary calculator - and that is the point.
+
+It is a performance tool for magicians, mentalists and close-up workers. The calculator is real: every key, every operation, everything you type behaves exactly as expected. Underneath it, three hidden effects let you perform impossible-looking reveals with nothing but the phone already in your hand.
+
+THREE EFFECTS
+- Digit Flip: the result shown to your spectator is quietly transformed.
+- Lucky Number Force: the "random" number they choose ends up being the one you planted.
+- Phone Number Force: you already know the number they are about to type.
+
+TRIGGERS
+Choose the reveal gesture that fits your routine: shake the phone, flip it face down, cover the proximity sensor, tilt it, pass a magnet, cover the light sensor, press a volume key or rotate the device. Each trigger is armed independently, with a short cooldown so a reveal never fires twice.
+
+HOW TO OPEN THE MAGIC LIST
+Press and hold the % key on the calculator. The Magic List opens. The first-run tour shows you this the first time you launch the app.
+
+WHAT IS INSIDE
+- A fully working calculator with percentage, sign flip and clear.
+- Three magic effects, selectable one at a time.
+- Independent sensor and button triggers.
+- Adjustable haptics, sound and shake sensitivity.
+- A dark, distraction-free interface designed to sit in your hand without drawing attention.
+- Icons and theme options for the disguise.
+- No account, no ads, no subscriptions, no internet permission.
+
+PRIVACY
+The app collects nothing. It does not hold the INTERNET permission, so nothing can leave the phone. Your settings are stored only on the device and are deleted when you uninstall. Full policy: https://github.com/AbhishekTha-551024/repo/blob/main/privacy.md
+
+WHO IT IS FOR
+Working magicians, mentalists, close-up performers and hobbyists who want a clean, silent utility that does not look like a magic app.
+
+This is a performance tool, not a gambling device. It does not predict outcomes and contains no real-money features. Please use it to entertain people, not to deceive them for money.
+
+Questions, feedback or a bug to report: jagatrajjagatraj55102@gmail.com
+Instagram: https://www.instagram.com/calculator.magic/

@@ -8,6 +8,7 @@
     android:background="@color/calc_bg"
     android:clipChildren="false"
     android:clipToPadding="false"
+    android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
     <!-- Top Display Area -->
@@ -93,106 +94,29 @@
 
     </GridLayout>
 
-    <!-- Logic Placeholders -->
-    <com.magic.calculator.ParticleView
-        android:id="@+id/particleView"
-        android:layout_width="1dp"
-        android:layout_height="1dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-    <View android:id="@+id/displayGlow" android:layout_width="1dp" android:layout_height="1dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <LinearLayout android:id="@+id/shakeIndicator" android:layout_width="1dp" android:layout_height="1dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent">
-        <View android:id="@+id/shakeDot1" android:layout_width="1dp" android:layout_height="1dp" />
-        <View android:id="@+id/shakeDot2" android:layout_width="1dp" android:layout_height="1dp" />
-        <View android:id="@+id/shakeDot3" android:layout_width="1dp" android:layout_height="1dp" />
-    </LinearLayout>
-
-    <include
-        android:id="@+id/layoutDialer"
-        layout="@layout/layout_dialer" />
-
-    <!-- Free-form Ghost Container for Step Reveal - DRAWN ON TOP -->
-    <FrameLayout
-        android:id="@+id/ghostContainer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipChildren="false"
-        android:clipToPadding="false" />
-
-    <!-- Magician Guided Coach HUD Banner -->
-    <include
-        android:id="@+id/layoutCoach"
-        layout="@layout/layout_coach_overlay"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent"
+    <!-- First-run spotlight: shown after the magician tour until % is actually held -->
+    <View
+        android:id="@+id/viewPercentHalo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_percent_halo"
+        android:visibility="gone"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Floating Arrow Pointer Container -->
-    <LinearLayout
-        android:id="@+id/layoutCoachPointer"
+    <TextView
+        android:id="@+id/tvPercentHint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:elevation="20dp"
-        android:visibility="gone"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <TextView
-            android:id="@+id/tvPointerBubble"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_tooltip_bubble"
-            android:text="Tap 7"
-            android:textColor="#00E5FF"
-            android:textStyle="bold"
-            android:textSize="13sp" />
-
-        <ImageView
-            android:id="@+id/imgPointerArrow"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:src="@drawable/ic_arrow_downward"
-            app:tint="#00E5FF" />
-    </LinearLayout>
-    <!-- Persistent Hint Banner: shown after skipping basic tour until 741= is done -->
-    <LinearLayout
-        android:id="@+id/layoutUnlockHint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:background="#CC0A0A14"
-        android:paddingHorizontal="20dp"
+        android:background="@drawable/bg_percent_hint_bubble"
+        android:paddingHorizontal="16dp"
         android:paddingVertical="10dp"
-        android:elevation="16dp"
+        android:text="HOLD  %  to open the Backstage"
+        android:textColor="#FFD700"
+        android:textSize="14sp"
+        android:textStyle="bold"
         android:visibility="gone"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="🔐 Type  7 → 4 → 1 → =  to unlock the Backstage!"
-            android:textColor="#00E5FF"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:gravity="center" />
-
-        <TextView
-            android:id="@+id/btnDismissUnlockHint"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="✕"
-            android:textColor="#88FFFFFF"
-            android:textSize="16sp"
-            android:padding="8dp" />
-
-    </LinearLayout>
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,5 @@
 # ============================================================
-# Magic Calculator — ProGuard / R8 Rules
+# Magic Calculator (Lite) — ProGuard / R8 Rules
 # ============================================================
 
 # ── Kotlin ────────────────────────────────────────────────────
@@ -20,62 +20,13 @@
 -keep class androidx.** { *; }
 -dontwarn androidx.**
 
-# ── Razorpay SDK ──────────────────────────────────────────────
--keepclassmembers class com.razorpay.** { *; }
--keep class com.razorpay.** { *; }
--dontwarn com.razorpay.**
--optimizations !method/inlining/*
--keepattributes *Annotation*
--keep @interface com.razorpay.*
-
-# ── OkHttp3 ───────────────────────────────────────────────────
--dontwarn okhttp3.**
--dontwarn okio.**
--dontwarn javax.annotation.**
--keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
--keep class okhttp3.** { *; }
--keep interface okhttp3.** { *; }
-
-# ── Firebase ──────────────────────────────────────────────────
--keep class com.google.firebase.** { *; }
--keep class com.google.android.gms.** { *; }
--dontwarn com.google.firebase.**
--dontwarn com.google.android.gms.**
-
-# Firebase Firestore
--keep class com.google.firebase.firestore.** { *; }
--keepclassmembers class com.google.firebase.firestore.** { *; }
-
-# Firebase Auth
--keep class com.google.firebase.auth.** { *; }
-
-# Firebase Functions
--keep class com.google.firebase.functions.** { *; }
-
-# Firebase Crashlytics
--keepattributes SourceFile,LineNumberTable
--keep public class * extends java.lang.Exception
--keep class com.google.firebase.crashlytics.** { *; }
--dontwarn com.google.firebase.crashlytics.**
-
-# ── Google Play Services / Google Sign-In ─────────────────────
--keep class com.google.android.gms.auth.** { *; }
--keep class com.google.android.gms.common.** { *; }
-
-# ── JSON (org.json) ───────────────────────────────────────────
--keep class org.json.** { *; }
-
-# ── App Model / Data Classes ──────────────────────────────────
-# Keep data classes used with Firestore (they are serialized/deserialized)
--keep class com.magic.calculator.logic.SubscriptionDetails { *; }
-
 # ── ViewBinding ───────────────────────────────────────────────
 -keep class * implements androidx.viewbinding.ViewBinding {
     public static *** bind(android.view.View);
     public static *** inflate(android.view.LayoutInflater);
 }
 
-# ── Crash Reporting — Preserve line numbers ───────────────────
+# ── Line numbers for readable stack traces ────────────────────
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
@@ -94,7 +45,3 @@
     java.lang.Object writeReplace();
     java.lang.Object readResolve();
 }
-
-# ── PhotoView ─────────────────────────────────────────────────
--keep class com.github.chrisbanes.photoview.** { *; }
--dontwarn com.github.chrisbanes.photoview.**

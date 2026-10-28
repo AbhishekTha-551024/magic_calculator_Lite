@@ -1,40 +1,41 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
-    id 'com.google.gms.google-services'
-    id 'com.google.firebase.crashlytics'
 }
 
-def localProperties = new Properties()
-def localPropertiesFile = rootProject.file('local.properties')
-if (localPropertiesFile.exists()) {
-    localPropertiesFile.withReader('UTF-8') { reader ->
-        localProperties.load(reader)
-    }
+// Release signing is read from keystore.properties (git-ignored). Without that file the release
+// variant simply builds unsigned, so CI/other machines never see a secret.
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
 }
-
-def razorpayKeyId = localProperties.getProperty('razorpay.key.id') ?:
-                    (project.findProperty('RAZORPAY_KEY_ID') ?: 'rzp_live_TQnRtItVZNaO2W')
+def signingReady = keystorePropertiesFile.exists() && keystoreProperties['storeFile']
 
 android {
-    namespace 'com.magic.calculator'
-    compileSdk 35
-    buildToolsVersion "34.0.0"
+    namespace 'com.magiclite.calculator'
+    // Google Play requires target API 36 (Android 16) for new apps and updates since 31 Aug 2026.
+    compileSdk 36
 
     defaultConfig {
-        applicationId "com.magic.calculator"
+        applicationId "com.magiclite.calculator"
         minSdk 23
-        targetSdk 35
-        versionCode 1
-        versionName "1.0"
+        targetSdk 36
+        versionCode 2
+        versionName "1.0.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
 
-        // ── Razorpay Key via local.properties / Project Property (NOT hardcoded) ──
-        buildConfigField "String", "RAZORPAY_KEY_ID", "\"${razorpayKeyId}\""
-
-        // ── Google OAuth Client ID via BuildConfig ───────────────────────────
-        buildConfigField "String", "GOOGLE_OAUTH_CLIENT_ID", "\"503275768638-k9cnspmvv1me4c70dkgl4nj60sjtqq7s.apps.googleusercontent.com\""
+    signingConfigs {
+        if (signingReady) {
+            release {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
     }
 
     buildTypes {
@@ -46,6 +47,9 @@ android {
             minifyEnabled true          // ← ENABLED — protects app logic from decompilation
             shrinkResources true        // ← ENABLED — removes unused resources
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingReady) {
+                signingConfig signingConfigs.release
+            }
         }
     }
     compileOptions {
@@ -57,63 +61,23 @@ android {
     }
     buildFeatures {
         viewBinding true
-        buildConfig true  // ← Required for BuildConfig fields above
     }
 }
 
 dependencies {
-    // ── AndroidX Core (kept at last known-working versions) ──────────────────
     implementation 'androidx.core:core-ktx:1.12.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 
-    // ── Activity & Fragment ───────────────────────────────────────────────────
     implementation 'androidx.activity:activity-ktx:1.8.2'
     implementation 'androidx.fragment:fragment-ktx:1.6.2'
 
-    // ── Lifecycle & ViewModel ─────────────────────────────────────────────────
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
     implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.7.0'
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
 
-    // ── Kotlin Coroutines ─────────────────────────────────────────────────────
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3'
 
-    // ── Razorpay Checkout SDK ─────────────────────────────────────────────────
-    implementation 'com.razorpay:checkout:1.6.41'
-
-    // ── OkHttp ────────────────────────────────────────────────────────────────
-    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
-
-    // ── PhotoView ─────────────────────────────────────────────────────────────
-    implementation 'com.github.chrisbanes:PhotoView:2.3.0'
-
-    // ── Firebase BoM — controls ALL Firebase library versions ─────────────────
-    implementation platform('com.google.firebase:firebase-bom:33.5.1')
-
-    // Firebase Authentication
-    implementation 'com.google.firebase:firebase-auth-ktx'
-
-    // Firebase Cloud Functions
-    implementation 'com.google.firebase:firebase-functions-ktx'
-
-    // Firebase Firestore
-    implementation 'com.google.firebase:firebase-firestore-ktx'
-
-    // Firebase Analytics & Crashlytics
-    implementation 'com.google.firebase:firebase-analytics-ktx'
-    implementation 'com.google.firebase:firebase-crashlytics-ktx'
-
-    // Firebase App Check (Play Integrity for Release, Debug Provider for Testing)
-    implementation 'com.google.firebase:firebase-appcheck-playintegrity'
-    implementation 'com.google.firebase:firebase-appcheck-debug'
-
-    // ── Google Sign-In ────────────────────────────────────────────────────────
-    implementation 'com.google.android.gms:play-services-auth:21.2.0'
-
-    // ── Tests ─────────────────────────────────────────────────────────────────
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
