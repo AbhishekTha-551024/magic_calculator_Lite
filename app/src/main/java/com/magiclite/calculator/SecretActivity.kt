@@ -21,6 +21,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.magiclite.calculator.core.logic.SettingsManager
+import com.magiclite.calculator.core.ui.ProPromoHelper
 import com.magiclite.calculator.databinding.ActivitySecretBinding
 import com.magiclite.calculator.di.AppContainer
 import kotlin.math.sqrt
@@ -60,6 +61,7 @@ class SecretActivity : AppCompatActivity(), SensorEventListener {
         setupEditTab()
         setupIdentityMode()
         setupInstagramLink()
+        setupProBanners()
         setupPrivacyLink()
         setupSystemSliders()
         setupAppIconTab()
@@ -228,7 +230,8 @@ class SecretActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun showGuide(title: String, colorHex: String, steps: List<String>,
-                          practiceLabel: String? = null, onPractice: (() -> Unit)? = null) {
+                          practiceLabel: String? = null, onPractice: (() -> Unit)? = null,
+                          isProOnly: Boolean = false) {
         val content = LayoutInflater.from(this).inflate(R.layout.dialog_performance_guide, null)
         val dialog = dialogFor(content)
 
@@ -262,6 +265,21 @@ class SecretActivity : AppCompatActivity(), SensorEventListener {
             }
         } else {
             practiceButton.visibility = View.GONE
+        }
+
+        val proButton = content.findViewById<Button>(R.id.btnGuideGetPro)
+        if (isProOnly) {
+            proButton.visibility = View.VISIBLE
+            proButton.setOnClickListener {
+                dialog.dismiss()
+                ProPromoHelper.confirmAndOpenPro(
+                    this,
+                    title = "Unlock $title in Pro",
+                    message = "$title is part of the full Magic Calculator Pro app.\n\nOpen magiccalcs.in in your browser to get the Pro version?"
+                )
+            }
+        } else {
+            proButton.visibility = View.GONE
         }
 
         content.findViewById<View>(R.id.guideBtnClose).setOnClickListener { dialog.dismiss() }
@@ -374,7 +392,7 @@ class SecretActivity : AppCompatActivity(), SensorEventListener {
         )
 
         for ((card, guide) in guides) {
-            card.setOnClickListener { showGuide(guide.title, guide.color, guide.steps) }
+            card.setOnClickListener { showGuide(guide.title, guide.color, guide.steps, isProOnly = true) }
         }
     }
 
@@ -406,11 +424,25 @@ class SecretActivity : AppCompatActivity(), SensorEventListener {
         }
 
         // Clap and fingerprint would need microphone / biometric access, which this build has neither.
-        listOf(binding.swTrigClap, binding.swTrigFingerprint).forEach { sw ->
+        listOf(
+            binding.swTrigClap to ("Clap / Snap Trigger" to "Trigger magic effects hands-free with a clap or finger snap."),
+            binding.swTrigFingerprint to ("Fingerprint Trigger" to "Secretly trigger revelations using the fingerprint sensor.")
+        ).forEach { (sw, info) ->
             sw.setOnCheckedChangeListener(null)
             sw.isChecked = false
-            sw.setOnClickListener { sw.isChecked = false }
+            sw.setOnClickListener {
+                sw.isChecked = false
+                ProPromoHelper.showProLockedDialog(this, info.first, info.second)
+            }
         }
+    }
+
+    private fun setupProBanners() {
+        val openPro: (View) -> Unit = { ProPromoHelper.confirmAndOpenPro(this) }
+        binding.cardProBannerMagic.setOnClickListener(openPro)
+        binding.btnGetProMagicBanner.setOnClickListener(openPro)
+        binding.cardProBannerIcons.setOnClickListener(openPro)
+        binding.cardProBannerTheme.setOnClickListener(openPro)
     }
 
     // ── Identity mode, sliders, icons ────────────────────────────────────────
@@ -471,11 +503,15 @@ class SecretActivity : AppCompatActivity(), SensorEventListener {
     private fun setupIdentityMode() {
         binding.rbMagicCalc.isChecked = true
 
-        // Dialer and Gallery identities are reference only — the selection always snaps back.
-        listOf(binding.rbDialerMode, binding.rbGalleryMode).forEach { radio ->
+        // Dialer and Gallery identities are Pro-only features — snap back and prompt upgrade.
+        listOf(
+            binding.rbDialerMode to ("Dialer Mode" to "Disguise the app as a working phone dialer with secret number forces."),
+            binding.rbGalleryMode to ("Gallery Vault Mode" to "Disguise the app as an ordinary photo gallery with hidden predictions.")
+        ).forEach { (radio, info) ->
             radio.setOnClickListener {
                 radio.isChecked = false
                 binding.rbMagicCalc.isChecked = true
+                ProPromoHelper.showProLockedDialog(this, info.first, info.second)
             }
         }
     }
@@ -500,15 +536,27 @@ class SecretActivity : AppCompatActivity(), SensorEventListener {
             binding.cardIconSettings to binding.imgIconSettingsCheck,
             binding.cardIconMessages to binding.imgIconMessagesCheck
         )
-        // Reference only: the tick moves, but no launcher alias is switched.
-        cards.forEach { (card, check) ->
+        val proIcons = listOf(
+            binding.cardIconCalendar to "Calendar Icon Disguise",
+            binding.cardIconNotes to "Notes Icon Disguise",
+            binding.cardIconSettings to "Settings Icon Disguise",
+            binding.cardIconMessages to "Messages Icon Disguise"
+        )
+        binding.cardIconCalculator.setOnClickListener {
+            cards.forEach { (_, other) ->
+                other.setImageResource(R.drawable.ic_dot_empty)
+                other.imageTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#55FFFFFF"))
+            }
+            binding.imgIconCalculatorCheck.setImageResource(R.drawable.ic_dot_filled)
+            binding.imgIconCalculatorCheck.imageTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#00E5FF"))
+        }
+        proIcons.forEach { (card, name) ->
             card.setOnClickListener {
-                cards.forEach { (_, other) ->
-                    other.setImageResource(R.drawable.ic_dot_empty)
-                    other.imageTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#55FFFFFF"))
-                }
-                check.setImageResource(R.drawable.ic_dot_filled)
-                check.imageTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#00E5FF"))
+                ProPromoHelper.showProLockedDialog(
+                    this,
+                    name,
+                    "Switch the home screen launcher icon to hide Magic Calculator in plain sight."
+                )
             }
         }
     }

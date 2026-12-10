@@ -161,10 +161,10 @@ object InteractiveOnboardingDialog {
                     "calculator that accurately computes everyday math.",
                 iconRes = R.drawable.ic_magic,
                 accentColor = "#00E5FF",
-                badgeText = "MAGICIAN TOUR • 1 / 5",
-                hintHeader = "💡 INNOCENT CALCULATOR LOOK",
-                hintBody = "Let spectators hold the phone and type equations like 25 + 25 = 50 to " +
-                    "establish 100% credibility.",
+                badgeText = "LITE DEMO TOUR • 1 / 5",
+                hintHeader = "💡 INNOCENT CALCULATOR LOOK (LITE DEMO)",
+                hintBody = "This Lite edition is a free demo with 3 core tricks. Let spectators type " +
+                    "25 + 25 = 50 to establish 100% credibility.",
                 tryButtonText = "✨ Test Display Feedback",
                 tryAction = TryAction.Dismiss
             ),
@@ -213,10 +213,10 @@ object InteractiveOnboardingDialog {
                     "Press and HOLD it — the backstage panel is on the other side.",
                 iconRes = R.drawable.ic_hold,
                 accentColor = "#FFD700",
-                badgeText = "MAGICIAN TOUR • 5 / 5",
-                hintHeader = "🔑 DO IT NOW — HOLD %",
-                hintBody = "A short tap does nothing. Keep your finger on the glowing key until it " +
-                    "vibrates, and the hint disappears for good.",
+                badgeText = "LITE DEMO TOUR • 5 / 5",
+                hintHeader = "🔑 DO IT NOW — HOLD % (PRO AT MAGICCALCS.IN)",
+                hintBody = "Keep your finger on the glowing '%' key until it vibrates. Want all 12+ " +
+                    "tricks, Dialer/Gallery disguises & icon stealth? Get Pro at magiccalcs.in!",
                 tryButtonText = "🔑 Show Me The Glowing Key",
                 tryAction = TryAction.Dismiss
             )

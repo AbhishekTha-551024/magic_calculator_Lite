@@ -71,6 +71,21 @@
             app:rippleColor="#88FFFFFF"
             android:visibility="visible" />
 
+        <!-- Pro Unlock Button (shown on Pro-only guides) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGuideGetPro"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="⚡ Unlock in Pro (magiccalcs.in)"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp"
+            app:cornerRadius="12dp"
+            app:backgroundTint="#FFD700"
+            app:rippleColor="#88FFFFFF"
+            android:visibility="gone" />
+
         <!-- Close Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/guideBtnClose"
